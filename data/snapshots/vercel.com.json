@@ -1,0 +1,227 @@
+{
+  "schemaVersion": "1.0",
+  "domain": "vercel.com",
+  "auditedAt": "2026-12-22T18:10:36.480Z",
+  "durationMs": 1887,
+  "postureHash": "d2184880965a987b",
+  "score": {
+    "totalScore": 86,
+    "grade": "A",
+    "riskTier": "LOW",
+    "pillars": {
+      "transportTls": {
+        "score": 25,
+        "max": 25
+      },
+      "httpHeaders": {
+        "score": 20,
+        "max": 25
+      },
+      "emailDnsAuth": {
+        "score": 16,
+        "max": 25
+      },
+      "governanceCompliance": {
+        "score": 25,
+        "max": 25
+      }
+    },
+    "findings": [
+      {
+        "severity": "LOW",
+        "pillar": "Headers",
+        "message": "Missing Permissions-Policy / Cross-Origin-Opener-Policy headers."
+      },
+      {
+        "severity": "LOW",
+        "pillar": "Headers",
+        "message": "Response exposes detailed Server or X-Powered-By version headers."
+      },
+      {
+        "severity": "LOW",
+        "pillar": "DNS",
+        "message": "DMARC policy is 'quarantine'. Consider upgrading to p=reject (pct=100)."
+      }
+    ]
+  },
+  "tls": {
+    "reachable": true,
+    "authorized": true,
+    "authorizationError": null,
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_128_GCM_SHA256",
+    "issuer": "Let's Encrypt",
+    "subject": "*.vercel.com",
+    "validFrom": "2026-11-27T03:47:20.000Z",
+    "validTo": "2027-02-25T03:47:19.000Z",
+    "daysUntilExpiry": 64,
+    "isExpired": false,
+    "expiringSoon": false,
+    "isModernTls": true
+  },
+  "http": {
+    "reachable": true,
+    "finalUrl": "https://vercel.com/",
+    "statusCode": 200,
+    "latencyMs": 261,
+    "httpsRedirectEnforced": true,
+    "headers": {
+      "strictTransportSecurity": {
+        "present": true,
+        "value": "max-age=31536000; includeSubDomains; preload",
+        "strong": true,
+        "includesSubDomains": true,
+        "preload": true
+      },
+      "contentSecurityPolicy": {
+        "present": true,
+        "hasUnsafeInline": true,
+        "hasFrameAncestors": true
+      },
+      "xContentTypeOptions": {
+        "present": true,
+        "valid": true
+      },
+      "xFrameOptions": {
+        "present": true,
+        "value": "DENY"
+      },
+      "referrerPolicy": {
+        "present": true,
+        "value": "origin-when-cross-origin"
+      },
+      "permissionsPolicy": {
+        "present": false
+      },
+      "crossOriginOpenerPolicy": {
+        "present": false,
+        "value": null
+      },
+      "informationLeakage": {
+        "serverHeader": "Vercel",
+        "xPoweredBy": "Next.js, Payload",
+        "exposesDetailedVersion": true
+      }
+    },
+    "cookies": {
+      "totalSet": 3,
+      "insecureCount": 0
+    }
+  },
+  "dns": {
+    "domain": "vercel.com",
+    "spf": {
+      "present": true,
+      "record": "v=spf1 include:_netblocks.google.com include:_netblocks2.google.com include:_netblocks3.google.com include:mktomail.com include:amazonses.com include:sendgrid.net include:_spf.salesforce.com include:spf.mtasv.net ~all",
+      "allQualifier": "softfail (~all)",
+      "lookupMechanisms": 8,
+      "exceedsRfc7208Limit": false,
+      "strength": "moderate"
+    },
+    "dmarc": {
+      "present": true,
+      "record": "v=DMARC1; p=quarantine; rua=mailto:df9481016e14030@rep.dmarcanalyzer.com; ruf=mailto:df9481016e14030@for.dmarcanalyzer.com; pct=100; fo=1;",
+      "policy": "quarantine",
+      "subdomainPolicy": null,
+      "pct": 100,
+      "hasReporting": true,
+      "strength": "moderate"
+    },
+    "mx": {
+      "count": 5,
+      "provider": "Google Workspace",
+      "records": [
+        {
+          "priority": 1,
+          "exchange": "aspmx.l.google.com"
+        },
+        {
+          "priority": 5,
+          "exchange": "alt1.aspmx.l.google.com"
+        },
+        {
+          "priority": 5,
+          "exchange": "alt2.aspmx.l.google.com"
+        },
+        {
+          "priority": 10,
+          "exchange": "aspmx2.googlemail.com"
+        },
+        {
+          "priority": 10,
+          "exchange": "aspmx3.googlemail.com"
+        }
+      ]
+    },
+    "caa": {
+      "present": true,
+      "count": 4,
+      "issuers": [
+        "letsencrypt.org",
+        "globalsign.com",
+        "sectigo.com",
+        "pki.goog"
+      ]
+    },
+    "mtaSts": false,
+    "tlsRpt": false,
+    "bimi": true
+  },
+  "compliance": {
+    "securityTxt": {
+      "present": true,
+      "contacts": [
+        "https://hackerone.com/vercel",
+        "mailto:responsible.disclosure@vercel.com"
+      ],
+      "expires": "2027-09-28T12:00:00.000Z",
+      "expired": false,
+      "hasEncryption": false,
+      "hasPolicy": true
+    },
+    "trustCenter": {
+      "found": true,
+      "url": "https://security.vercel.com/",
+      "platform": "Drata"
+    },
+    "statusPage": {
+      "found": true,
+      "url": "https://www.vercel-status.com/"
+    },
+    "certificationsClaimed": [
+      "SOC 2",
+      "ISO 27001",
+      "ISO 42001 (AI)",
+      "GDPR",
+      "HIPAA",
+      "PCI-DSS",
+      "CCPA/CPRA"
+    ],
+    "aiGovernance": {
+      "mentionsAi": true,
+      "optOutMentioned": false,
+      "optInOrTrainingClaimed": false,
+      "signal": "ai_mentioned_review_recommended"
+    },
+    "policies": {
+      "privacy": {
+        "found": true,
+        "url": "https://vercel.com/legal/privacy-notice",
+        "contentHash": "8685c8048a3222d2",
+        "wordCount": 367
+      },
+      "terms": {
+        "found": true,
+        "url": "https://vercel.com/legal/terms",
+        "contentHash": "2e5f1d07987b5511",
+        "wordCount": 367
+      },
+      "subprocessorsOrDpa": {
+        "found": true,
+        "url": "https://vercel.com/login?next=%2Fsubprocessors",
+        "contentHash": "f162ace46fe8d015",
+        "wordCount": 1186
+      }
+    }
+  }
+}

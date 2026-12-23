@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: trustpulse-api
+    runtime: node
+    plan: free
+    buildCommand: "echo 'Zero-dependency Node.js build'"
+    startCommand: "node src/server.mjs"
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: POLAR_WEBHOOK_SECRET
+        sync: false
+      - key: TRUSTPULSE_ADMIN_KEY
+        generateValue: true
+      - key: POLAR_PRO_CHECKOUT_URL
+        sync: false
+      - key: POLAR_AGENCY_CHECKOUT_URL
+        sync: false

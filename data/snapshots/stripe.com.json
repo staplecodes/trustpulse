@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0",
+  "domain": "stripe.com",
+  "auditedAt": "2026-12-22T18:10:27.379Z",
+  "durationMs": 3767,
+  "postureHash": "aa3c434157158720",
+  "score": {
+    "totalScore": 95,
+    "grade": "A+",
+    "riskTier": "LOW",
+    "pillars": {
+      "transportTls": {
+        "score": 25,
+        "max": 25
+      },
+      "httpHeaders": {
+        "score": 25,
+        "max": 25
+      },
+      "emailDnsAuth": {
+        "score": 20,
+        "max": 25
+      },
+      "governanceCompliance": {
+        "score": 25,
+        "max": 25
+      }
+    },
+    "findings": []
+  },
+  "tls": {
+    "reachable": true,
+    "authorized": true,
+    "authorizationError": null,
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "issuer": "DigiCert, Inc.",
+    "subject": "stripe.com",
+    "validFrom": "2026-10-23T00:00:00.000Z",
+    "validTo": "2027-05-09T23:59:59.000Z",
+    "daysUntilExpiry": 138,
+    "isExpired": false,
+    "expiringSoon": false,
+    "isModernTls": true
+  },
+  "http": {
+    "reachable": true,
+    "finalUrl": "https://stripe.com/",
+    "statusCode": 200,
+    "latencyMs": 311,
+    "httpsRedirectEnforced": true,
+    "headers": {
+      "strictTransportSecurity": {
+        "present": true,
+        "value": "max-age=63072000; includeSubDomains; preload",
+        "strong": true,
+        "includesSubDomains": true,
+        "preload": true
+      },
+      "contentSecurityPolicy": {
+        "present": true,
+        "hasUnsafeInline": true,
+        "hasFrameAncestors": true
+      },
+      "xContentTypeOptions": {
+        "present": true,
+        "valid": true
+      },
+      "xFrameOptions": {
+        "present": true,
+        "value": "SAMEORIGIN"
+      },
+      "referrerPolicy": {
+        "present": true,
+        "value": "no-referrer-when-downgrade"
+      },
+      "permissionsPolicy": {
+        "present": false
+      },
+      "crossOriginOpenerPolicy": {
+        "present": true,
+        "value": "same-origin-allow-popups; report-to=\"wsp_coop\""
+      },
+      "informationLeakage": {
+        "serverHeader": "nginx",
+        "xPoweredBy": null,
+        "exposesDetailedVersion": false
+      }
+    },
+    "cookies": {
+      "totalSet": 1,
+      "insecureCount": 0
+    }
+  },
+  "dns": {
+    "domain": "stripe.com",
+    "spf": {
+      "present": true,
+      "record": "v=spf1 ip4:198.2.180.60/32 ip4:13.111.2.227/32 include:spf1.stripe.com include:greenhouse-outbound-mail.stripe.com include:_spf.qualtrics.com ~all",
+      "allQualifier": "softfail (~all)",
+      "lookupMechanisms": 3,
+      "exceedsRfc7208Limit": false,
+      "strength": "moderate"
+    },
+    "dmarc": {
+      "present": true,
+      "record": "v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:dmarc-reports@stripe.com; ruf=mailto:dmarc-forensics@stripe.com;",
+      "policy": "reject",
+      "subdomainPolicy": null,
+      "pct": 100,
+      "hasReporting": true,
+      "strength": "strong"
+    },
+    "mx": {
+      "count": 5,
+      "provider": "Google Workspace",
+      "records": [
+        {
+          "priority": 10,
+          "exchange": "aspmx.l.google.com"
+        },
+        {
+          "priority": 20,
+          "exchange": "alt1.aspmx.l.google.com"
+        },
+        {
+          "priority": 20,
+          "exchange": "alt2.aspmx.l.google.com"
+        },
+        {
+          "priority": 30,
+          "exchange": "aspmx2.googlemail.com"
+        },
+        {
+          "priority": 30,
+          "exchange": "aspmx3.googlemail.com"
+        }
+      ]
+    },
+    "caa": {
+      "present": true,
+      "count": 4,
+      "issuers": [
+        "mailto:caa-violations@stripe.com",
+        "amazon.com",
+        "digicert.com",
+        "visa.com"
+      ]
+    },
+    "mtaSts": false,
+    "tlsRpt": false,
+    "bimi": false
+  },
+  "compliance": {
+    "securityTxt": {
+      "present": true,
+      "contacts": [
+        "https://hackerone.com/stripe"
+      ],
+      "expires": "2026-12-31T23:59:00.000Z",
+      "expired": false,
+      "hasEncryption": false,
+      "hasPolicy": true
+    },
+    "trustCenter": {
+      "found": true,
+      "url": "https://trust.stripe.com/",
+      "platform": null
+    },
+    "statusPage": {
+      "found": true,
+      "url": "https://status.stripe.com/"
+    },
+    "certificationsClaimed": [],
+    "aiGovernance": {
+      "mentionsAi": true,
+      "optOutMentioned": false,
+      "optInOrTrainingClaimed": false,
+      "signal": "ai_mentioned_review_recommended"
+    },
+    "policies": {
+      "privacy": {
+        "found": true,
+        "url": "https://stripe.com/privacy",
+        "contentHash": "70ccd706187e7ecb",
+        "wordCount": 8026
+      },
+      "terms": {
+        "found": true,
+        "url": "https://stripe.com/legal",
+        "contentHash": "df2c2196227747c1",
+        "wordCount": 249
+      },
+      "subprocessorsOrDpa": {
+        "found": false,
+        "url": null,
+        "contentHash": null,
+        "wordCount": 0
+      }
+    }
+  }
+}

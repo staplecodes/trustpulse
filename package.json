@@ -1,0 +1,36 @@
+{
+  "name": "trustpulse",
+  "version": "1.0.0",
+  "description": "Autonomous B2B Vendor Trust, Security Posture & Compliance Policy Change Intelligence (API, CLI, MCP Server & Apify Actor).",
+  "type": "module",
+  "main": "src/core/auditor.mjs",
+  "bin": {
+    "trustpulse": "src/cli.mjs"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "cli": "node src/cli.mjs",
+    "mcp": "node src/mcp-server.mjs",
+    "apify": "node src/apify-main.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "ops:monitor": "node ops/monitor.mjs",
+    "ops:report": "node ops/weekly-report.mjs",
+    "ops:competitors": "node ops/competitor-watch.mjs",
+    "ops:marketing": "node ops/marketing-generator.mjs"
+  },
+  "keywords": [
+    "tprm",
+    "vendor-security",
+    "soc2",
+    "dmarc",
+    "security-headers",
+    "trust-center",
+    "compliance",
+    "mcp",
+    "apify"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

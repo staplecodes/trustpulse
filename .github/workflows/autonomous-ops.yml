@@ -1,0 +1,43 @@
+name: TrustPulse Autonomous Ops & CI
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Runs daily at 06:00 UTC ($0/mo on GitHub Actions public/free tier)
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  test-and-operate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run automated unit tests
+        run: node --test tests/core.test.mjs
+
+      - name: Run daily vendor watchlist monitor
+        env:
+          TRUSTPULSE_WEBHOOK_URL: ${{ secrets.TRUSTPULSE_WEBHOOK_URL }}
+        run: node ops/monitor.mjs
+
+      - name: Run competitor posture monitor
+        run: node ops/competitor-watch.mjs
+
+      - name: Generate weekly marketing drafts & executive ops report
+        run: |
+          node ops/marketing-generator.mjs
+          node ops/weekly-report.mjs
+
+      - name: Upload operations reports as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: trustpulse-ops-reports
+          path: data/reports/

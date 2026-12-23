@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0",
+  "domain": "linear.app",
+  "auditedAt": "2026-12-22T18:10:31.708Z",
+  "durationMs": 2352,
+  "postureHash": "307d41ceb743ae44",
+  "score": {
+    "totalScore": 88,
+    "grade": "A",
+    "riskTier": "LOW",
+    "pillars": {
+      "transportTls": {
+        "score": 25,
+        "max": 25
+      },
+      "httpHeaders": {
+        "score": 22,
+        "max": 25
+      },
+      "emailDnsAuth": {
+        "score": 16,
+        "max": 25
+      },
+      "governanceCompliance": {
+        "score": 25,
+        "max": 25
+      }
+    },
+    "findings": [
+      {
+        "severity": "LOW",
+        "pillar": "Headers",
+        "message": "Missing Permissions-Policy / Cross-Origin-Opener-Policy headers."
+      },
+      {
+        "severity": "LOW",
+        "pillar": "DNS",
+        "message": "No DNS CAA record found to restrict certificate issuance."
+      }
+    ]
+  },
+  "tls": {
+    "reachable": true,
+    "authorized": true,
+    "authorizationError": null,
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "issuer": "Google Trust Services",
+    "subject": "linear.app",
+    "validFrom": "2026-12-16T10:50:10.000Z",
+    "validTo": "2027-02-14T09:50:07.000Z",
+    "daysUntilExpiry": 53,
+    "isExpired": false,
+    "expiringSoon": false,
+    "isModernTls": true
+  },
+  "http": {
+    "reachable": true,
+    "finalUrl": "https://linear.app/",
+    "statusCode": 200,
+    "latencyMs": 490,
+    "httpsRedirectEnforced": true,
+    "headers": {
+      "strictTransportSecurity": {
+        "present": true,
+        "value": "max-age=63072000; includeSubDomains",
+        "strong": true,
+        "includesSubDomains": true,
+        "preload": false
+      },
+      "contentSecurityPolicy": {
+        "present": true,
+        "hasUnsafeInline": true,
+        "hasFrameAncestors": true
+      },
+      "xContentTypeOptions": {
+        "present": true,
+        "valid": true
+      },
+      "xFrameOptions": {
+        "present": true,
+        "value": "CSP frame-ancestors"
+      },
+      "referrerPolicy": {
+        "present": true,
+        "value": "same-origin"
+      },
+      "permissionsPolicy": {
+        "present": false
+      },
+      "crossOriginOpenerPolicy": {
+        "present": false,
+        "value": null
+      },
+      "informationLeakage": {
+        "serverHeader": "cloudflare",
+        "xPoweredBy": null,
+        "exposesDetailedVersion": false
+      }
+    },
+    "cookies": {
+      "totalSet": 0,
+      "insecureCount": 0
+    }
+  },
+  "dns": {
+    "domain": "linear.app",
+    "spf": {
+      "present": true,
+      "record": "v=spf1 include:_spf.google.com include:spf.mtasv.net include:44092442.spf10.hubspotemail.net include:amazonses.com ~all",
+      "allQualifier": "softfail (~all)",
+      "lookupMechanisms": 4,
+      "exceedsRfc7208Limit": false,
+      "strength": "moderate"
+    },
+    "dmarc": {
+      "present": true,
+      "record": "v=DMARC1; p=reject; rua=mailto:re+1790296a475d@inbound.dmarcdigests.com; aspf=r; pct=100",
+      "policy": "reject",
+      "subdomainPolicy": null,
+      "pct": 100,
+      "hasReporting": true,
+      "strength": "strong"
+    },
+    "mx": {
+      "count": 4,
+      "provider": "Google Workspace",
+      "records": [
+        {
+          "priority": 1,
+          "exchange": "aspmx.l.google.com"
+        },
+        {
+          "priority": 5,
+          "exchange": "alt1.aspmx.l.google.com"
+        },
+        {
+          "priority": 5,
+          "exchange": "alt2.aspmx.l.google.com"
+        },
+        {
+          "priority": 10,
+          "exchange": "alt3.aspmx.l.google.com"
+        }
+      ]
+    },
+    "caa": {
+      "present": false,
+      "count": 0,
+      "issuers": []
+    },
+    "mtaSts": false,
+    "tlsRpt": false,
+    "bimi": true
+  },
+  "compliance": {
+    "securityTxt": {
+      "present": true,
+      "contacts": [
+        "mailto:security@linear.app"
+      ],
+      "expires": "2027-12-31T23:59:00.000Z",
+      "expired": false,
+      "hasEncryption": true,
+      "hasPolicy": true
+    },
+    "trustCenter": {
+      "found": true,
+      "url": "https://trust.linear.app/",
+      "platform": "Vanta"
+    },
+    "statusPage": {
+      "found": true,
+      "url": "https://linearstatus.com/"
+    },
+    "certificationsClaimed": [
+      "GDPR"
+    ],
+    "aiGovernance": {
+      "mentionsAi": true,
+      "optOutMentioned": false,
+      "optInOrTrainingClaimed": false,
+      "signal": "ai_mentioned_review_recommended"
+    },
+    "policies": {
+      "privacy": {
+        "found": true,
+        "url": "https://linear.app/privacy",
+        "contentHash": "3cad72af540b9a9e",
+        "wordCount": 3756
+      },
+      "terms": {
+        "found": true,
+        "url": "https://linear.app/terms",
+        "contentHash": "54563420e201f0da",
+        "wordCount": 5736
+      },
+      "subprocessorsOrDpa": {
+        "found": true,
+        "url": "https://linear.app/subprocessors",
+        "contentHash": "c20bbca3a48a99a6",
+        "wordCount": 2
+      }
+    }
+  }
+}

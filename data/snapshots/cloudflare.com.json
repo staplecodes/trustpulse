@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0",
+  "domain": "cloudflare.com",
+  "auditedAt": "2026-12-22T18:10:29.354Z",
+  "durationMs": 1972,
+  "postureHash": "8abcabbebb8c1100",
+  "score": {
+    "totalScore": 94,
+    "grade": "A+",
+    "riskTier": "LOW",
+    "pillars": {
+      "transportTls": {
+        "score": 25,
+        "max": 25
+      },
+      "httpHeaders": {
+        "score": 23,
+        "max": 25
+      },
+      "emailDnsAuth": {
+        "score": 25,
+        "max": 25
+      },
+      "governanceCompliance": {
+        "score": 21,
+        "max": 25
+      }
+    },
+    "findings": [
+      {
+        "severity": "MEDIUM",
+        "pillar": "Headers",
+        "message": "1 cookie(s) missing Secure or SameSite attributes."
+      }
+    ]
+  },
+  "tls": {
+    "reachable": true,
+    "authorized": true,
+    "authorizationError": null,
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "issuer": "Google Trust Services",
+    "subject": "cloudflare.com",
+    "validFrom": "2026-11-03T22:47:56.000Z",
+    "validTo": "2027-02-01T23:47:08.000Z",
+    "daysUntilExpiry": 41,
+    "isExpired": false,
+    "expiringSoon": false,
+    "isModernTls": true
+  },
+  "http": {
+    "reachable": true,
+    "finalUrl": "https://www.cloudflare.com/",
+    "statusCode": 200,
+    "latencyMs": 473,
+    "httpsRedirectEnforced": true,
+    "headers": {
+      "strictTransportSecurity": {
+        "present": true,
+        "value": "max-age=31536000; includeSubDomains",
+        "strong": true,
+        "includesSubDomains": true,
+        "preload": false
+      },
+      "contentSecurityPolicy": {
+        "present": true,
+        "hasUnsafeInline": true,
+        "hasFrameAncestors": true
+      },
+      "xContentTypeOptions": {
+        "present": true,
+        "valid": true
+      },
+      "xFrameOptions": {
+        "present": true,
+        "value": "SAMEORIGIN"
+      },
+      "referrerPolicy": {
+        "present": true,
+        "value": "strict-origin-when-cross-origin"
+      },
+      "permissionsPolicy": {
+        "present": true
+      },
+      "crossOriginOpenerPolicy": {
+        "present": true,
+        "value": "unsafe-none"
+      },
+      "informationLeakage": {
+        "serverHeader": "cloudflare",
+        "xPoweredBy": null,
+        "exposesDetailedVersion": false
+      }
+    },
+    "cookies": {
+      "totalSet": 5,
+      "insecureCount": 1
+    }
+  },
+  "dns": {
+    "domain": "cloudflare.com",
+    "spf": {
+      "present": true,
+      "record": "v=spf1 ip4:199.15.212.0/22 ip4:173.245.48.0/20 include:_spf.google.com include:spf1.mcsv.net include:spf.mandrillapp.com include:mail.zendesk.com include:stspg-customer.com include:_spf.salesforce.com -all",
+      "allQualifier": "hardfail (-all)",
+      "lookupMechanisms": 6,
+      "exceedsRfc7208Limit": false,
+      "strength": "strong"
+    },
+    "dmarc": {
+      "present": true,
+      "record": "v=DMARC1; p=reject; sp=reject; adkim=r; aspf=r; pct=100; rua=mailto:a1c47f179bc04efd8ee4dcd4d85dfc65@dmarc-reports.cloudflare.net,mailto:rua@cloudflare.com",
+      "policy": "reject",
+      "subdomainPolicy": "reject",
+      "pct": 100,
+      "hasReporting": true,
+      "strength": "strong"
+    },
+    "mx": {
+      "count": 4,
+      "provider": "mxa-canary.global.inbound.cf-emailsecurity.net",
+      "records": [
+        {
+          "priority": 5,
+          "exchange": "mxa-canary.global.inbound.cf-emailsecurity.net"
+        },
+        {
+          "priority": 5,
+          "exchange": "mxb-canary.global.inbound.cf-emailsecurity.net"
+        },
+        {
+          "priority": 10,
+          "exchange": "mxa.global.inbound.cf-emailsecurity.net"
+        },
+        {
+          "priority": 10,
+          "exchange": "mxb.global.inbound.cf-emailsecurity.net"
+        }
+      ]
+    },
+    "caa": {
+      "present": true,
+      "count": 11,
+      "issuers": [
+        "mailto:tls-abuse@cloudflare.com",
+        "comodoca.com",
+        "digicert.com; cansignhttpexchanges=yes",
+        "letsencrypt.org",
+        "pki.goog; cansignhttpexchanges=yes"
+      ]
+    },
+    "mtaSts": true,
+    "tlsRpt": true,
+    "bimi": true
+  },
+  "compliance": {
+    "securityTxt": {
+      "present": true,
+      "contacts": [
+        "https://hackerone.com/cloudflare",
+        "https://www.cloudflare.com/abuse/"
+      ],
+      "expires": null,
+      "expired": false,
+      "hasEncryption": false,
+      "hasPolicy": true
+    },
+    "trustCenter": {
+      "found": true,
+      "url": "https://trustandsafety.cloudflareaccess.com/cdn-cgi/access/login/trust.cloudflare.com?kid=e8c2c3afaba0be04a49f8e7f53e774676d1c1d6588eef5f7baa030757c407a3b&meta=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6Ijk3MGVmOGMzYjRjMGFiNTg3ODM5ZWNlNjAzNjFmOGJiZjFlYzYwYmFmMjRjYWZjZDJlNmM0MjUzNDkxMmYxNTkifQ.eyJ0eXBlIjoibWV0YSIsImF1ZCI6ImU4YzJjM2FmYWJhMGJlMDRhNDlmOGU3ZjUzZTc3NDY3NmQxYzFkNjU4OGVlZjVmN2JhYTAzMDc1N2M0MDdhM2IiLCJob3N0bmFtZSI6InRydXN0LmNsb3VkZmxhcmUuY29tIiwicmVkaXJlY3RfdXJsIjoiLyIsInNlcnZpY2VfdG9rZW5fc3RhdHVzIjpmYWxzZSwiaXNfd2FycCI6ZmFsc2UsImlzX2dhdGV3YXkiOmZhbHNlLCJleHAiOjE3OTc5NjM0MjIsIm5iZiI6MTc5Nzk2MzEyMiwiaWF0IjoxNzk3OTYzMTIyLCJhdXRoX3N0YXR1cyI6Ik5PTkUiLCJtdGxzX2F1dGgiOnsiY2VydF9pc3N1ZXJfZG4iOiIiLCJjZXJ0X3NlcmlhbCI6IiIsImNlcnRfaXNzdWVyX3NraSI6IiIsImNlcnRfcHJlc2VudGVkIjpmYWxzZSwiY29tbW9uX25hbWUiOiIiLCJhdXRoX3N0YXR1cyI6Ik5PTkUifSwicmVhbF9jb3VudHJ5IjoiRFoiLCJhcHBfc2Vzc2lvbl9oYXNoIjoiMzY1NjE3NWY3NmQ5YTZlMWQ0ODZiYjUyN2MyNGZmMmE1YTNmNDFhYjc1NjZiNjE3OTUyZjc0MDVkOGVjMjJiNSJ9.bxZ80CSAzfZdqVYrli2TLRRe0ec8BmbhLVp5txR8KKm6jIHyirS9Ex5xLmLHI4jwOZ1NlccJrYiB7XrE2oF5dg056QRsD7S8VE7LHdtW4ackY8xa0P14xCT6MIF2ysWTaegPdxhbjKO3HbkapjBsklgxb3GRDY8yo3x8-64PERr_8AkoX2G6CRtgSRKJaL3VnP-O0Q8om3XQN9laaWO8me3wACGAXxnH7UeeTHL3jCPsAZntzNIuVcvweA1W7G-hGIe01tY6YVWxgF2ijh8vw8tx83zyTYsGGr5oRCrthj4QhfAQ911bOd8WlUPw2mgGF0xUF83SC-EYpomNMvtWiQ&redirect_url=%2F",
+      "platform": null
+    },
+    "statusPage": {
+      "found": false,
+      "url": null
+    },
+    "certificationsClaimed": [],
+    "aiGovernance": {
+      "mentionsAi": false,
+      "optOutMentioned": false,
+      "optInOrTrainingClaimed": false,
+      "signal": "not_mentioned"
+    },
+    "policies": {
+      "privacy": {
+        "found": true,
+        "url": "https://www.cloudflare.com/privacypolicy/",
+        "contentHash": "fbb2592c56cd9f64",
+        "wordCount": 1011
+      },
+      "terms": {
+        "found": true,
+        "url": "https://www.cloudflare.com/terms/",
+        "contentHash": "5fda593efc2a440a",
+        "wordCount": 1272
+      },
+      "subprocessorsOrDpa": {
+        "found": false,
+        "url": null,
+        "contentHash": null,
+        "wordCount": 0
+      }
+    }
+  }
+}

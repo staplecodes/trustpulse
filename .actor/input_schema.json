@@ -1,0 +1,29 @@
+{
+  "title": "TrustPulse Vendor Audit Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Vendor Domains",
+      "type": "array",
+      "description": "List of B2B vendor domains or URLs to audit (e.g., stripe.com, cloudflare.com, linear.app).",
+      "editor": "stringList",
+      "prefill": ["stripe.com", "cloudflare.com"]
+    },
+    "includeMarkdown": {
+      "title": "Include SOC 2 / TPRM Markdown Evidence Pack",
+      "type": "boolean",
+      "description": "Include an audit-ready Markdown compliance report in each dataset item.",
+      "default": true
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "Number of domains to audit concurrently (1-10).",
+      "default": 4,
+      "minimum": 1,
+      "maximum": 10
+    }
+  },
+  "required": ["domains"]
+}

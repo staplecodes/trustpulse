@@ -1,0 +1,7 @@
+{
+  "domain-audited": {
+    "eventTitle": "Vendor Domain Audited",
+    "eventDescription": "Charged only when a vendor domain is successfully audited and pushed to the dataset. Unreachable or invalid domains are never billed.",
+    "eventPriceUsd": 0.015
+  }
+}

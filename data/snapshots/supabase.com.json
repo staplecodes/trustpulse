@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1.0",
+  "domain": "supabase.com",
+  "auditedAt": "2026-12-22T18:10:34.591Z",
+  "durationMs": 2880,
+  "postureHash": "be78c4a2feba4822",
+  "score": {
+    "totalScore": 88,
+    "grade": "A",
+    "riskTier": "LOW",
+    "pillars": {
+      "transportTls": {
+        "score": 25,
+        "max": 25
+      },
+      "httpHeaders": {
+        "score": 22,
+        "max": 25
+      },
+      "emailDnsAuth": {
+        "score": 16,
+        "max": 25
+      },
+      "governanceCompliance": {
+        "score": 25,
+        "max": 25
+      }
+    },
+    "findings": [
+      {
+        "severity": "LOW",
+        "pillar": "Headers",
+        "message": "Missing Permissions-Policy / Cross-Origin-Opener-Policy headers."
+      },
+      {
+        "severity": "LOW",
+        "pillar": "DNS",
+        "message": "No DNS CAA record found to restrict certificate issuance."
+      }
+    ]
+  },
+  "tls": {
+    "reachable": true,
+    "authorized": true,
+    "authorizationError": null,
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_128_GCM_SHA256",
+    "issuer": "Let's Encrypt",
+    "subject": "supabase.com",
+    "validFrom": "2026-11-12T05:18:28.000Z",
+    "validTo": "2027-02-10T05:18:27.000Z",
+    "daysUntilExpiry": 49,
+    "isExpired": false,
+    "expiringSoon": false,
+    "isModernTls": true
+  },
+  "http": {
+    "reachable": true,
+    "finalUrl": "https://supabase.com/",
+    "statusCode": 200,
+    "latencyMs": 263,
+    "httpsRedirectEnforced": true,
+    "headers": {
+      "strictTransportSecurity": {
+        "present": true,
+        "value": "max-age=31536000; includeSubDomains; preload",
+        "strong": true,
+        "includesSubDomains": true,
+        "preload": true
+      },
+      "contentSecurityPolicy": {
+        "present": true,
+        "hasUnsafeInline": true,
+        "hasFrameAncestors": true
+      },
+      "xContentTypeOptions": {
+        "present": true,
+        "valid": true
+      },
+      "xFrameOptions": {
+        "present": true,
+        "value": "SAMEORIGIN"
+      },
+      "referrerPolicy": {
+        "present": true,
+        "value": "strict-origin-when-cross-origin"
+      },
+      "permissionsPolicy": {
+        "present": false
+      },
+      "crossOriginOpenerPolicy": {
+        "present": false,
+        "value": null
+      },
+      "informationLeakage": {
+        "serverHeader": "Vercel",
+        "xPoweredBy": null,
+        "exposesDetailedVersion": false
+      }
+    },
+    "cookies": {
+      "totalSet": 1,
+      "insecureCount": 0
+    }
+  },
+  "dns": {
+    "domain": "supabase.com",
+    "spf": {
+      "present": true,
+      "record": "v=spf1 include:_spf.google.com include:19953346.spf06.hubspotemail.net ~all",
+      "allQualifier": "softfail (~all)",
+      "lookupMechanisms": 2,
+      "exceedsRfc7208Limit": false,
+      "strength": "moderate"
+    },
+    "dmarc": {
+      "present": true,
+      "record": "v=DMARC1; p=reject; pct=100; rua=mailto:re+dgebavkwb5w@inbound.dmarcdigests.com; ruf=mailto:team-growth-eng@supabase.com; fo=1; sp=quarantine; aspf=r;",
+      "policy": "reject",
+      "subdomainPolicy": "quarantine",
+      "pct": 100,
+      "hasReporting": true,
+      "strength": "strong"
+    },
+    "mx": {
+      "count": 5,
+      "provider": "Google Workspace",
+      "records": [
+        {
+          "priority": 1,
+          "exchange": "aspmx.l.google.com"
+        },
+        {
+          "priority": 5,
+          "exchange": "alt1.aspmx.l.google.com"
+        },
+        {
+          "priority": 5,
+          "exchange": "alt2.aspmx.l.google.com"
+        },
+        {
+          "priority": 10,
+          "exchange": "alt3.aspmx.l.google.com"
+        },
+        {
+          "priority": 10,
+          "exchange": "alt4.aspmx.l.google.com"
+        }
+      ]
+    },
+    "caa": {
+      "present": false,
+      "count": 0,
+      "issuers": []
+    },
+    "mtaSts": false,
+    "tlsRpt": false,
+    "bimi": false
+  },
+  "compliance": {
+    "securityTxt": {
+      "present": true,
+      "contacts": [
+        "https://hackerone.com/supabase"
+      ],
+      "expires": null,
+      "expired": false,
+      "hasEncryption": false,
+      "hasPolicy": false
+    },
+    "trustCenter": {
+      "found": true,
+      "url": "https://trust.supabase.io/",
+      "platform": "Vanta"
+    },
+    "statusPage": {
+      "found": true,
+      "url": "https://status.supabase.com/"
+    },
+    "certificationsClaimed": [],
+    "aiGovernance": {
+      "mentionsAi": true,
+      "optOutMentioned": true,
+      "optInOrTrainingClaimed": false,
+      "signal": "no_training_or_opt_out"
+    },
+    "policies": {
+      "privacy": {
+        "found": true,
+        "url": "https://supabase.com/privacy",
+        "contentHash": "365e7fafaf693031",
+        "wordCount": 6001
+      },
+      "terms": {
+        "found": true,
+        "url": "https://supabase.com/terms",
+        "contentHash": "270adc2d760152be",
+        "wordCount": 4272
+      },
+      "subprocessorsOrDpa": {
+        "found": false,
+        "url": null,
+        "contentHash": null,
+        "wordCount": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "runAt": "2026-12-22T18:10:23.611Z",
+  "total": 5,
+  "succeeded": 5,
+  "failed": 0,
+  "changesDetected": [],
+  "errors": [],
+  "benchmarks": [
+    {
+      "domain": "stripe.com",
+      "score": 95,
+      "grade": "A+",
+      "riskTier": "LOW",
+      "dmarc": "reject",
+      "tls": "TLSv1.3",
+      "aiSignal": "ai_mentioned_review_recommended",
+      "durationMs": 3767
+    },
+    {
+      "domain": "cloudflare.com",
+      "score": 94,
+      "grade": "A+",
+      "riskTier": "LOW",
+      "dmarc": "reject",
+      "tls": "TLSv1.3",
+      "aiSignal": "not_mentioned",
+      "durationMs": 1972
+    },
+    {
+      "domain": "linear.app",
+      "score": 88,
+      "grade": "A",
+      "riskTier": "LOW",
+      "dmarc": "reject",
+      "tls": "TLSv1.3",
+      "aiSignal": "ai_mentioned_review_recommended",
+      "durationMs": 2352
+    },
+    {
+      "domain": "supabase.com",
+      "score": 88,
+      "grade": "A",
+      "riskTier": "LOW",
+      "dmarc": "reject",
+      "tls": "TLSv1.3",
+      "aiSignal": "no_training_or_opt_out",
+      "durationMs": 2880
+    },
+    {
+      "domain": "vercel.com",
+      "score": 86,
+      "grade": "A",
+      "riskTier": "LOW",
+      "dmarc": "quarantine",
+      "tls": "TLSv1.3",
+      "aiSignal": "ai_mentioned_review_recommended",
+      "durationMs": 1887
+    }
+  ]
+}

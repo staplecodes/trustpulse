@@ -1,0 +1,50 @@
+[
+  {
+    "timestamp": "2026-12-22T18:10:27.381Z",
+    "type": "ops_monitor",
+    "domain": "stripe.com",
+    "score": 95,
+    "hasChanges": false,
+    "durationMs": 3767
+  },
+  {
+    "timestamp": "2026-12-22T18:10:29.356Z",
+    "type": "ops_monitor",
+    "domain": "cloudflare.com",
+    "score": 94,
+    "hasChanges": false,
+    "durationMs": 1972
+  },
+  {
+    "timestamp": "2026-12-22T18:10:31.710Z",
+    "type": "ops_monitor",
+    "domain": "linear.app",
+    "score": 88,
+    "hasChanges": false,
+    "durationMs": 2352
+  },
+  {
+    "timestamp": "2026-12-22T18:10:34.593Z",
+    "type": "ops_monitor",
+    "domain": "supabase.com",
+    "score": 88,
+    "hasChanges": false,
+    "durationMs": 2880
+  },
+  {
+    "timestamp": "2026-12-22T18:10:36.482Z",
+    "type": "ops_monitor",
+    "domain": "vercel.com",
+    "score": 86,
+    "hasChanges": false,
+    "durationMs": 1887
+  },
+  {
+    "timestamp": "2026-12-22T18:10:40.578Z",
+    "type": "api_audit",
+    "domain": "cloudflare.com",
+    "tier": "free",
+    "score": 94,
+    "durationMs": 2222
+  }
+]

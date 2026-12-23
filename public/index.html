@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustPulse — Continuous Vendor Security, Trust Center &amp; Policy Change Intelligence</title>
+  <meta name="description" content="Audit any B2B vendor domain in seconds: TLS, OWASP headers, SPF/DMARC, Trust Centers, AI-training policy clauses, and SOC 2 evidence packs via API, MCP, or Apify." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #263349;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #06b6d4;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #0e1d36 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.82);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--text); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 820px;
+      margin: 0 auto 18px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 680px; margin: 0 auto 36px; }
+    .audit-box {
+      max-width: 660px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .audit-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 1rem;
+      padding: 12px 14px;
+      outline: none;
+    }
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #031512;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: wait; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--accent-2); }
+    .quick-samples { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+    .quick-samples button {
+      background: none;
+      border: none;
+      color: var(--accent-2);
+      cursor: pointer;
+      margin: 0 6px;
+      font-size: 0.85rem;
+      text-decoration: underline;
+    }
+    #result-panel {
+      display: none;
+      margin: 36px auto 0;
+      max-width: 900px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: left;
+    }
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+    }
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .grade-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.14);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .pillar-card {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .pillar-card h4 { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .pillar-score { font-size: 1.4rem; font-weight: 700; margin: 4px 0 8px; }
+    .bar { height: 6px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    .meta-item { background: #0b1220; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .meta-item span { display: block; font-size: 0.76rem; color: var(--muted); text-transform: uppercase; }
+    .findings-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .finding {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid var(--warn);
+    }
+    .finding.HIGH, .finding.CRITICAL { background: rgba(239, 68, 68, 0.1); border-left-color: var(--danger); }
+    .section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .section h2 { font-size: 1.9rem; margin-bottom: 10px; text-align: center; }
+    .section-sub { color: var(--muted); text-align: center; max-width: 640px; margin: 0 auto 40px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+    .price-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3); }
+    .price { font-size: 2.3rem; font-weight: 800; margin: 14px 0; }
+    .price small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+    .price-list { list-style: none; margin: 16px 0 24px; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; color: var(--muted); }
+    .price-list li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+    pre {
+      background: #040812;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 12px;
+    }
+    footer { border-top: 1px solid var(--border); padding: 36px 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="/logo.svg" alt="TrustPulse" width="30" height="30" />
+        <span>TrustPulse</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Capabilities</a>
+        <a href="#integrations">API &amp; MCP</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">REST API · MCP Server · Apify Actor · SOC 2 Evidence Packs</span>
+      <h1>Continuous Vendor Security &amp; <span class="gradient-text">Policy Change Intelligence</span></h1>
+      <p class="subtitle">
+        Audit any B2B SaaS vendor in 2 seconds. Verify TLS, OWASP headers, SPF/DMARC, Trust Centers, AI-training clauses, and generate audit-ready SOC 2 / TPRM evidence packs — without $15k enterprise bloat.
+      </p>
+
+      <form class="audit-box" id="audit-form">
+        <input type="text" id="domain-input" placeholder="Enter vendor domain (e.g. stripe.com, linear.app)" required />
+        <button class="btn" type="submit" id="audit-btn">Run Live Audit</button>
+      </form>
+      <div class="quick-samples">
+        Try:
+        <button type="button" onclick="runSample('stripe.com')">stripe.com</button>
+        <button type="button" onclick="runSample('cloudflare.com')">cloudflare.com</button>
+        <button type="button" onclick="runSample('github.com')">github.com</button>
+      </div>
+
+      <div id="error-msg" style="color:#ef4444; margin-top:16px; font-size:0.92rem;"></div>
+
+      <div id="result-panel">
+        <div class="result-header">
+          <div class="score-pill">
+            <div class="grade-circle" id="res-grade">A+</div>
+            <div>
+              <h3 id="res-domain" style="font-size:1.35rem;">example.com</h3>
+              <div style="color:var(--muted); font-size:0.9rem;">
+                Trust Score: <strong id="res-score" style="color:var(--text);">95/100</strong> · Risk Tier: <strong id="res-risk">LOW</strong> · Hash: <code id="res-hash"></code>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn-outline" id="download-md-btn" type="button">Download Evidence (.md)</button>
+            <button class="btn-outline" id="copy-json-btn" type="button">Copy JSON</button>
+          </div>
+        </div>
+
+        <div class="pillars-grid" id="pillars-grid"></div>
+        <div class="meta-grid" id="meta-grid"></div>
+
+        <h4 style="margin-bottom:10px; font-size:0.95rem;">Prioritized Findings</h4>
+        <ul class="findings-list" id="findings-list"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <h2>Built for Lean Security, Procurement &amp; AI Agent Teams</h2>
+      <p class="section-sub">Zero headless browsers. Zero proxy overhead. 100% deterministic RFC &amp; compliance verification.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>4-Pillar Security Posture</h3>
+          <p>Checks live TLS 1.3/1.2 certificates &amp; expiry, OWASP HTTP security headers, cookie hardening, SPF (RFC 7208 lookup limits), DMARC enforcement, CAA, and MTA-STS.</p>
+        </div>
+        <div class="card">
+          <h3>Trust Center &amp; AI Governance</h3>
+          <p>Auto-discovers Vanta/Drata/SafeBase Trust Centers, RFC 9116 <code>security.txt</code>, Privacy/Terms/DPA/Subprocessor URLs, and flags AI model training clauses.</p>
+        </div>
+        <div class="card">
+          <h3>Deterministic Diffs &amp; Evidence Packs</h3>
+          <p>Normalizes volatile dates out of legal pages to produce stable SHA-256 hashes. Alert Slack/Discord only on real regressions and export SOC 2 Markdown evidence in one click.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="integrations">
+      <h2>Use via REST API, AI Agents (MCP), or Apify Store</h2>
+      <p class="section-sub">Drop TrustPulse directly into Claude, Cursor, n8n, Make, Clay, or your CI/CD compliance pipeline.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>REST API</h3>
+          <pre>curl "https://your-host/api/v1/audit?domain=stripe.com"</pre>
+        </div>
+        <div class="card">
+          <h3>MCP Server (Claude / Cursor)</h3>
+          <pre>{
+  "mcpServers": {
+    "trustpulse": {
+      "command": "node",
+      "args": ["src/mcp-server.mjs"]
+    }
+  }
+}</pre>
+        </div>
+        <div class="card">
+          <h3>Apify Store (Pay-Per-Event)</h3>
+          <pre>apify call trustpulse-vendor-auditor \
+  -i '{"domains":["stripe.com"]}'</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2>Simple, Transparent Pricing</h2>
+      <p class="section-sub">Start free. Scale via Polar.sh (Merchant of Record with global VAT/sales tax compliance) or Pay-Per-Event on Apify Store.</p>
+      <div class="grid-3">
+        <div class="card price-card">
+          <div>
+            <h3>Free / Open Source</h3>
+            <div class="price">$0 <small>/month</small></div>
+            <ul class="price-list">
+              <li>10 live API audits / hour</li>
+              <li>Full CLI &amp; local MCP server</li>
+              <li>Markdown SOC 2 evidence export</li>
+              <li>MIT open-source core</li>
+            </ul>
+          </div>
+          <a class="btn-outline" href="#audit-form" style="text-align:center;">Try Live Above</a>
+        </div>
+
+        <div class="card price-card featured">
+          <div>
+            <h3>Pro (SaaS &amp; Startups)</h3>
+            <div class="price">$29 <small>/month</small></div>
+            <ul class="price-list">
+              <li>5,000 API audits / month</li>
+              <li>Batch auditing (up to 50 domains/call)</li>
+              <li>Continuous policy &amp; DMARC diff alerts</li>
+              <li>Slack / Discord / Webhook notifications</li>
+            </ul>
+          </div>
+          <a class="btn" href="#pricing" onclick="alert('Configure POLAR_PRO_CHECKOUT_URL after creating your Polar.sh product.')" style="text-align:center;">Subscribe via Polar.sh</a>
+        </div>
+
+        <div class="card price-card">
+          <div>
+            <h3>Agency / MSP &amp; Pay-Per-Event</h3>
+            <div class="price">$79 <small>/mo or $0.015/domain</small></div>
+            <ul class="price-list">
+              <li>25,000 API audits / month (Agency)</li>
+              <li>Or $0.015 / successful audit on Apify Store</li>
+              <li>$0 billed on unreachable domains</li>
+              <li>Priority webhook &amp; TPRM evidence packs</li>
+            </ul>
+          </div>
+          <a class="btn-outline" href="#pricing" onclick="alert('Configure POLAR_AGENCY_CHECKOUT_URL or Apify Store Actor URL after publishing.')" style="text-align:center;">Agency / Apify Store</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      TrustPulse v1.0 · Automated B2B Vendor Trust &amp; Compliance Intelligence · Built with open-source Node.js
+    </div>
+  </footer>
+
+  <script>
+    let latestReport = null;
+
+    function runSample(domain) {
+      document.getElementById('domain-input').value = domain;
+      document.getElementById('audit-form').dispatchEvent(new Event('submit'));
+    }
+
+    document.getElementById('audit-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const domain = document.getElementById('domain-input').value.trim();
+      const btn = document.getElementById('audit-btn');
+      const errEl = document.getElementById('error-msg');
+      const panel = document.getElementById('result-panel');
+
+      errEl.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Auditing...';
+
+      try {
+        const res = await fetch(`/api/v1/audit?domain=${encodeURIComponent(domain)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Audit failed');
+        latestReport = data;
+        renderReport(data);
+        panel.style.display = 'block';
+      } catch (err) {
+        errEl.textContent = err.message;
+        panel.style.display = 'none';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Run Live Audit';
+      }
+    });
+
+    function renderReport(r) {
+      document.getElementById('res-domain').textContent = r.domain;
+      document.getElementById('res-grade').textContent = r.score.grade;
+      document.getElementById('res-score').textContent = `${r.score.totalScore}/100`;
+      document.getElementById('res-risk').textContent = r.score.riskTier;
+      document.getElementById('res-hash').textContent = r.postureHash;
+
+      const pillars = [
+        ['Transport & TLS', r.score.pillars.transportTls],
+        ['HTTP Security Headers', r.score.pillars.httpHeaders],
+        ['Email & DNS Auth', r.score.pillars.emailDnsAuth],
+        ['Governance & Compliance', r.score.pillars.governanceCompliance],
+      ];
+      document.getElementById('pillars-grid').innerHTML = pillars.map(([label, p]) => `
+        <div class="pillar-card">
+          <h4>${label}</h4>
+          <div class="pillar-score">${p.score} / ${p.max}</div>
+          <div class="bar"><div class="bar-fill" style="width:${(p.score / p.max) * 100}%"></div></div>
+        </div>
+      `).join('');
+
+      document.getElementById('meta-grid').innerHTML = `
+        <div class="meta-item"><span>TLS Certificate</span>${r.tls.protocol || 'N/A'} · ${r.tls.issuer || 'N/A'} (${r.tls.daysUntilExpiry ?? '?'}d left)</div>
+        <div class="meta-item"><span>Email Auth (DMARC / SPF)</span>DMARC: ${r.dns.dmarc.policy} · SPF: ${r.dns.spf.allQualifier}</div>
+        <div class="meta-item"><span>Trust Center</span>${r.compliance.trustCenter.found ? `${r.compliance.trustCenter.url}` : 'Not found'}</div>
+        <div class="meta-item"><span>AI Training Clause Signal</span>${r.compliance.aiGovernance.signal}</div>
+      `;
+
+      const list = document.getElementById('findings-list');
+      if (!r.score.findings.length) {
+        list.innerHTML = '<li class="finding" style="border-left-color:#10b981;background:rgba(16,185,129,0.08);">No critical or medium security/compliance gaps detected.</li>';
+      } else {
+        list.innerHTML = r.score.findings.map((f) => `<li class="finding ${f.severity}"><strong>[${f.severity}] ${f.pillar}:</strong> ${f.message}</li>`).join('');
+      }
+    }
+
+    document.getElementById('download-md-btn').addEventListener('click', () => {
+      if (!latestReport?.evidenceMarkdown) return;
+      const blob = new Blob([latestReport.evidenceMarkdown], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `trustpulse-evidence-${latestReport.domain}.md`;
+      a.click();
+    });
+
+    document.getElementById('copy-json-btn').addEventListener('click', async () => {
+      if (!latestReport) return;
+      await navigator.clipboard.writeText(JSON.stringify(latestReport, null, 2));
+      const btn = document.getElementById('copy-json-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy JSON'; }, 1500);
+    });
+  </script>
+</body>
+</html>

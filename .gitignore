@@ -1,0 +1,5 @@
+node_modules/
+.env
+data/billing/api-keys.json
+*.log
+.DS_Store

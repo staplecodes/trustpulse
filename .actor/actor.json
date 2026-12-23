@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "name": "trustpulse-vendor-auditor",
+  "title": "TrustPulse — Vendor Security, Trust Center & Policy Change Auditor (MCP)",
+  "description": "Audit B2B vendor domains for TLS, OWASP HTTP headers, SPF/DMARC/CAA, RFC 9116 security.txt, Trust Centers (Vanta/Drata/SafeBase), SOC 2/ISO/GDPR claims, AI training clauses, and policy change hashes. Generates SOC 2 / TPRM Markdown evidence packs. Zero charge on unreachable domains.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "trustpulse-ppe-node"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "TrustPulse Vendor Audit Reports",
+      "views": {
+        "overview": {
+          "title": "Vendor Trust Overview",
+          "transformation": {
+            "fields": [
+              "domain",
+              "score.totalScore",
+              "score.grade",
+              "score.riskTier",
+              "postureHash",
+              "tls.protocol",
+              "dns.dmarc.policy",
+              "compliance.trustCenter.url",
+              "compliance.aiGovernance.signal"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}

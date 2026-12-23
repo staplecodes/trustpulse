@@ -1,0 +1,14 @@
+{
+  "vendors": [
+    "stripe.com",
+    "cloudflare.com",
+    "linear.app",
+    "supabase.com",
+    "vercel.com"
+  ],
+  "competitors": [
+    "securityscorecard.com",
+    "upguard.com",
+    "vanta.com"
+  ]
+}
